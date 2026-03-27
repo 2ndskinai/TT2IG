@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TT 2 IG: Alyx1017</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: #080808;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(120px);
+  }
+
+  .bg-glow-1 {
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.04);
+    top: -200px; left: -150px;
+  }
+
+  .bg-glow-2 {
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.03);
+    bottom: -150px; right: -100px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+  }
+
+  /* Top label bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding: 0 2px;
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 4px 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 14px; }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+    padding-left: 2px;
+    text-transform: capitalize;
+  }
+
+  input, textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    padding: 14px 16px;
+    outline: none;
+    transition: all 0.2s ease;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(255,255,255,0.18);
+    font-weight: 300;
+  }
+
+  input:focus, textarea:focus {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+  }
+
+  textarea {
+    resize: none;
+    height: 110px;
+    line-height: 1.6;
+  }
+
+  /* Submit button */
+  .btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.1px;
+    transition: all 0.2s ease;
+    margin-top: 6px;
+  }
+
+  .btn:hover { background: #e8e8e8; }
+  .btn:active { transform: scale(0.99); background: #d5d5d5; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 20px 0;
+  }
+
+  /* Messages */
+  .msg {
+    display: none;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .msg.show { display: block; }
+
+  .msg-success {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+  }
+
+  .msg-error {
+    background: rgba(255,80,80,0.08);
+    border: 1px solid rgba(255,80,80,0.2);
+    color: rgba(255,120,120,0.9);
+  }
+
+  /* Footer */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+  }
+
+  .settings-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+  }
+
+  .settings-btn:hover { color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+  .settings-btn.open { color: rgba(255,255,255,0.7); }
+
+  .settings-icon {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    display: inline-block;
+  }
+
+  .settings-btn.open .settings-icon { transform: rotate(90deg); }
+
+  .settings-panel {
+    display: none;
+    margin-top: 12px;
+    padding: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+  }
+
+  .settings-panel.show { display: block; }
+
+  #scriptUrl {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    border-style: dashed;
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  #scriptUrl::placeholder { font-size: 12px; color: rgba(255,255,255,0.15); }
+
+  .saved-badge {
+    display: none;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 8px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .saved-badge.show { display: block; }
+</style>
+</head>
+<body>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<div class="card">
+  <div class="top-bar">
+    <div class="title">TT 2 IG: Alyx1017</div>
+    <div class="badge">Google Sheets</div>
+  </div>
+
+  <div class="field">
+    <div class="field-label">Video Url</div>
+    <input type="url" id="videoUrl" placeholder="Paste video link here" />
+  </div>
+
+  <div class="field">
+    <div class="field-label">Description</div>
+    <textarea id="description" placeholder="Enter image description..."></textarea>
+  </div>
+
+  <button class="btn" id="submitBtn" onclick="submitForm()">Submit to Sheet</button>
+
+  <div class="msg msg-success" id="success">✓ &nbsp;Successfully added to your sheet</div>
+  <div class="msg msg-error" id="error"></div>
+
+  <div class="divider"></div>
+
+  <div class="footer">
+    <button class="settings-btn" id="settingsBtn" onclick="toggleSettings()">
+      <span class="settings-icon">⚙</span> Settings
+    </button>
+  </div>
+
+  <div class="settings-panel" id="settingsPanel">
+    <div class="field-label">Apps Script URL</div>
+    <input type="url" id="scriptUrl" placeholder="Paste your Google Apps Script Web App URL" oninput="saveScriptUrl()" />
+    <div class="saved-badge" id="savedBadge">✓ URL saved</div>
+  </div>
+</div>
+
+<script>
+function toggleSettings() {
+  var panel = document.getElementById('settingsPanel');
+  var btn = document.getElementById('settingsBtn');
+  var isOpen = panel.classList.contains('show');
+  panel.classList.toggle('show', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+}
+
+function saveScriptUrl() {
+  var val = document.getElementById('scriptUrl').value.trim();
+  if (val) {
+    sessionStorage.setItem('scriptUrl', val);
+    document.getElementById('savedBadge').classList.add('show');
+  }
+}
+
+function loadScriptUrl() {
+  var saved = sessionStorage.getItem('scriptUrl');
+  if (saved) {
+    document.getElementById('scriptUrl').value = saved;
+    document.getElementById('savedBadge').classList.add('show');
+  } else {
+    toggleSettings();
+  }
+}
+
+async function submitForm() {
+  var scriptUrl = document.getElementById('scriptUrl').value.trim();
+  var videoUrl = document.getElementById('videoUrl').value.trim();
+  var description = document.getElementById('description').value.trim();
+  var btn = document.getElementById('submitBtn');
+  var success = document.getElementById('success');
+  var error = document.getElementById('error');
+
+  success.classList.remove('show');
+  error.classList.remove('show');
+
+  if (!scriptUrl) {
+    error.textContent = '⚠ Please add your Apps Script URL in Settings';
+    error.classList.add('show');
+    if (!document.getElementById('settingsPanel').classList.contains('show')) toggleSettings();
+    return;
+  }
+  if (!videoUrl) {
+    error.textContent = '⚠ Please enter a video URL';
+    error.classList.add('show');
+    return;
+  }
+  if (!description) {
+    error.textContent = '⚠ Please enter a description';
+    error.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  try {
+    await fetch(scriptUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ videoUrl, description })
+    });
+    success.classList.add('show');
+  } catch (err) {
+    error.textContent = '✕ Submission failed. Check your Apps Script URL in Settings';
+    error.classList.add('show');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Submit to Sheet';
+}
+
+window.onload = loadScriptUrl;
+</script>
+</body>
+</html>
